@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Filière Chimie</title>
+    <link rel="stylesheet" href="stylechimi.css">
+</head>
+<body>
+    <h1>Filière Chimie</h1>
+
+    <a href="acceuil.html">← Retour à l'accueil</a>
+
+    <p>Livres disponibles :</p>
+     <ul id="listeLivres">
+        <!-- Livres générés automatiquement -->
+    </ul>
+
+     <script>
+        // Liste des livres
+        let livreschimie = [
+
+           "Chimie Organique – Clayden",
+        "Chimie Physique – Atkins",
+        "Chimie Générale – Petrucci"
+        ];
+
+        function afficherLivres() {
+            let ul = document.getElementById("listeLivres");
+            ul.innerHTML = "";
+
+            livreschimie.forEach((titre, index) => {
+                let li = document.createElement("li");
+                li.innerHTML = `
+                    ${titre}
+                    <button class="btn-reserver" onclick="reserver('${titre}')">Réserver</button>
+                `;
+                ul.appendChild(li);
+            });
+        }
+
+        // Redirection vers la page de formulaire + envoi du titre du livre
+        function reserver(titre) {
+            window.location.href = "formulaire.html?livre=" + encodeURIComponent(titre);
+        }
+
+        afficherLivres();
+    </script>
+</body>
+</html>

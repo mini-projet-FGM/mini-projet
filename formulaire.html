@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulaire de Réservation</title>
+   <link rel="stylesheet" href="styleformulaire.css">
+</head>
+
+<body>
+        <a href="acceuil.html">← Retour à l'accueil</a>
+
+
+<div class="box">
+    <h2>Réservation du livre :</h2>
+    <p id="titreLivre" style="font-size: 20px; font-weight: bold;"></p>
+
+    <form>
+        <label>Nom complet :</label>
+        <input type="text" required>
+
+        <label>Numéro CNE :</label>
+        <input type="text" required>
+
+        <label>Email :</label>
+        <input type="email" required>
+
+        <label>Date de réservation :</label>
+        <input type="date" required>
+
+        <button type="submit">Confirmer la réservation</button>
+    </form>
+</div>
+
+<script>
+    // Récupérer le titre du livre depuis l'URL
+    const params = new URLSearchParams(window.location.search);
+    const livre = params.get("livre");
+
+    // Afficher le livre choisi
+    document.getElementById("titreLivre").textContent = livre;
+</script>
+
+</body>
+</html>

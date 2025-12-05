@@ -1,0 +1,193 @@
+/* Reset basique */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+   background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPHzfg_W1DUaoST0iLOo2bGO4mcJl85Uc5QQ&s");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+ 
+}
+
+header {
+  background-color: #2e7d32; 
+  color: #fff;
+  padding: 15px 30px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+header .header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: auto;
+}
+
+header .logo-title {
+  display: flex;
+  align-items: center;
+}
+
+header .logo {
+  width: 100px;
+  height: 150px;
+}
+
+header h1 {
+  font-size: 1.8em;
+  font-weight: 700;
+}
+
+header .menu ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+header .menu ul li a {
+  color: #fff;
+  text-decoration: none;
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  background: rgba(255,255,255,0.2);
+}
+
+header .menu ul li a:hover {
+  background: #fff;
+  color: #2e7d32;
+}
+
+/* SECTION RECHERCHE */
+.recherche {
+  text-align: center;
+  margin: 30px auto;
+  padding: 35px 20px;
+  width: 85%;
+  background-color: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+}
+
+.recherche h2 {
+  font-size: 1.8em;
+  margin-bottom: 25px;
+  color: #2e7d32;
+}
+
+/* Formulaire */
+.recherche form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.recherche form input,
+.recherche form select {
+  width: 60%;
+  max-width: 400px;
+  min-width: 200px;
+  padding: 12px 15px;
+  border-radius: 25px;
+  border: 1px solid #ccc;
+  font-size: 1em;
+  transition: all 0.3s ease;
+}
+
+.recherche form input:focus,
+.recherche form select:focus {
+  outline: none;
+  border-color: #2e7d32;
+  box-shadow: 0 0 8px #2e7d32aa;
+}
+
+.recherche form button {
+  width: 160px;
+  margin-top: 10px;
+  background: #2e7d32;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 25px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.recherche form button:hover {
+  background: #388e3c;
+  transform: scale(1.05);
+}
+
+
+/* Petit écran (mobile) */
+@media screen and (max-width: 600px) {
+  header .logo {
+    width: 80px;
+    height: 120px;
+  }
+  header h1 {
+    font-size: 1.4em;
+    text-align: center;
+  }
+  header .menu ul {
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    text-align: center;
+  }
+  .recherche form input,
+  .recherche form select {
+    width: 80%;
+    min-width: 150px;
+  }
+  .recherche {
+    width: 90%;
+    padding: 25px 15px;
+  }
+  .recherche h2 {
+    font-size: 1.4em;
+  }
+}
+
+/* Tablette */
+@media screen and (min-width: 601px) and (max-width: 1024px) {
+  .recherche form input,
+  .recherche form select {
+    width: 70%;
+    min-width: 180px;
+  }
+  .recherche {
+    width: 80%;
+    padding: 30px 20px;
+  }
+  .recherche h2 {
+    font-size: 1.6em;
+  }
+}
+
+/* Grand écran / PC */
+@media screen and (min-width: 1025px) {
+  .recherche form input,
+  .recherche form select {
+    width: 50%;
+    min-width: 250px;
+  }
+  .recherche {
+    width: 70%;
+    padding: 40px 30px;
+  }
+  .recherche h2 {
+    font-size: 1.8em;
+  }
+}

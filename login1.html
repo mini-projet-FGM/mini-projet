@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Connexion — Bibliothèque FSSM</title>
+    <link rel="stylesheet" href="stylelogin1.css">
+</head>
+
+<body>
+    <div class="background"></div>
+
+    <div class="login-container">
+        <img src="logobiblioFSSM.png" alt="Logo FSSM" class="logo">
+        <h2>Connexion</h2>
+
+           <form id="login-form">
+    <input type="email" id="email" placeholder="Adresse e-mail (@uca.ac.ma)" pattern="[a-z0-9._%+-]+@uca\.ac\.ma" required><br><br>
+    <input type="password" id="password" placeholder="mot de passe" required><br><br>
+    <button type="submit">Se connecter</button>
+</form>
+        <p class="copyright">
+            &copy; 2025 Bibliothèque FSSM
+        </p>
+    </div>
+    <script>
+document.getElementById('login-form').addEventListener('submit', function(e) {
+    e.preventDefault(); // Empêche l'envoi automatique
+
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+
+    if (email && password) {
+        // Redirige si les champs sont remplis
+        window.location.href = 'acceuil1.html';
+    } else {
+        alert("Veuillez remplir tous les champs.");
+    }
+});
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Mot de passe oublié</title>
+  <link rel="stylesheet" href="styleoblie.css">
+</head>
+<body>
+
+<div class="reset-container">
+  <h2>Réinitialiser le mot de passe</h2>
+
+  <form id="reset-form">
+    <input 
+      type="email" 
+      id="email"
+      placeholder="Adresse e-mail (@uca.ac.ma)"
+      pattern="^[a-z0-9._%+-]+@uca\.ac\.ma$"
+      required
+    >
+    <button type="submit">Envoyer</button>
+  </form>
+</div>
+
+<script>
+document.getElementById("reset-form").addEventListener("submit", function(e) {
+    e.preventDefault(); // Empêche le rechargement auto
+
+    let email = document.getElementById("email").value.trim();
+
+    // Vérification du format
+    let regex = /^[a-z0-9._%+-]+@uca\.ac\.ma$/;
+
+    if (!regex.test(email)) {
+        alert("Veuillez saisir une adresse e-mail valide de l'UCA.");
+        return;
+    }
+
+    // ✔ REDIRECTION vers la page Nouveau mot de passe
+    window.location.href = "nouveau code.html"; 
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Accueil Administrateur - Bibliothèque</title>
+    <link rel="stylesheet" href="styleacceuiladm.css">
+</head>
+<body>
+
+<header>
+     
+    <div class="header-content">
+       
+        <h1>Tableau de bord – Administrateur Bibliothèque</h1>
+        <img src="https://scolarite-fssm.uca.ma/logo_fssm_amazigh_.png" class="logo-fssm" alt="Logo FSSM">
+    </div>
+</header>
+
+
+<div class="container">
+    <h2>Ajouter un livre</h2>
+    <form id="formLivre">
+        <label>Titre :</label><br>
+        <input type="text" id="titre" placeholder="Titre du livre" required><br><br>
+
+        <label>Auteur :</label><br>
+        <input type="text" id="auteur" placeholder="Auteur" required><br><br>
+
+        <label>Année :</label><br>
+        <input type="number" id="annee" placeholder="Année de publication" required><br><br>
+
+        <button class="btn" type="submit">Ajouter le livre</button>
+    </form>
+
+    <hr>
+
+    <h2>Liste des livres</h2>
+    <table id="tableLivres" border="1">
+        <thead>
+            <tr>
+                <td>ID</td>
+                <td>Titre</td>
+                <td>Auteur</td>
+                <td>Année</td>
+                <td>Actions</td>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Rempli par JS -->
+        </tbody>
+ </table>
+</div>
+
+<script>
+    let livres = JSON.parse(localStorage.getItem("livres")) || [];
+    let id = livres.length ? livres[livres.length - 1].id + 1 : 1;
+
+    function afficherLivres() {
+        let tbody = document.querySelector("#tableLivres tbody");
+        tbody.innerHTML = "";
+
+        livres.forEach(livre => {
+            let tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td>${livre.id}</td>
+                <td>${livre.titre}</td>
+                <td>${livre.auteur}</td>
+                <td>${livre.annee}</td>
+                <td><button class="btn delete" onclick="supprimerLivre(${livre.id})">Supprimer</button></td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+
+    function supprimerLivre(idLivre) {
+        if (confirm("Confirmer la suppression ?")) {
+            livres = livres.filter(livre => livre.id !== idLivre);
+            localStorage.setItem("livres", JSON.stringify(livres));
+            afficherLivres();
+        }
+    }
+
+    document.getElementById("formLivre").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        let titre = document.getElementById("titre").value.trim();
+        let auteur = document.getElementById("auteur").value.trim();
+        let annee = parseInt(document.getElementById("annee").value);
+
+        if (!titre || !auteur || isNaN(annee)) {
+            alert("Veuillez remplir tous les champs correctement.");
+            return;
+        }
+
+        let livre = { id: id++, titre, auteur, annee };
+        livres.push(livre);
+
+        localStorage.setItem("livres", JSON.stringify(livres));
+        afficherLivres();
+
+        document.getElementById("formLivre").reset();
+    });
+
+    afficherLivres();
+</script>
+
+</body>
+</html>

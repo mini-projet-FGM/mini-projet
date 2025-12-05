@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription — Bibliothèque FSSM</title>
+    <link rel="stylesheet" href="styleinsc.css">
+</head>
+
+<body>
+    <div class="background"></div>
+
+    <div class="register-container">
+        <img src="logobiblioFSSM.png" alt="Logo FSSM" class="logo">
+        <h2>Inscription</h2>
+        <p class="intro-text">Remplissez le formulaire ci-dessous pour vous inscrire à la bibliothèque.</p>
+
+        <form action="login.html" method="get" class="formulaire">
+            <input type="text" id="nom" name="nom" placeholder="Nom" required>
+            <input type="text" id="prenom" name="prenom" placeholder="Prénom" required>
+            <input type="email" id="email" name="email" placeholder="Adresse e-mail (@uca.ac.ma)"
+                pattern="[a-z,0-9._%+-]+@uca\.ac\.ma" required>
+            <input type="password" id="motdepasse" name="motdepasse" placeholder="Mot de passe" required>
+
+            <button type="submit" class="btn">S'inscrire</button>
+        </form>
+ 
+        <p class="retour">
+            Déjà inscrit ? <a href="login.html">Accédez à la bibliothèque</a>
+        </p>
+
+        <footer>
+            <p>&copy; 2025 Bibliothèque FSSM</p>
+        </footer>
+    </div>
+   <script>
+    const form = document.querySelector(".formulaire");
+    const email = document.getElementById("email");
+
+    form.addEventListener("submit", function (e) {
+        if (!email.value.toLowerCase().endsWith("@uca.ac.ma")) {
+            e.preventDefault();
+            alert("⚠ L'email doit se terminer par @uca.ac.ma");
+        }
+    });
+</script>
+</body>
+
+</html>

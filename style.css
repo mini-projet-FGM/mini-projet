@@ -1,0 +1,142 @@
+body {
+    font-family: "Poppins", sans-serif;
+    background: #f7f9f9;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.login-container {
+    background: #fff;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(49, 97, 73, 0.413);
+    text-align: center;
+    width: 350px;
+    position: relative;
+}
+
+.logo {
+    width: 300px;
+    margin-bottom: 0px;
+}
+
+h2 {
+    color: #2E7D32;
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.mot {
+    font-size: 13px;
+    color: rgb(42, 20, 21);
+    text-decoration: none;
+    display: flex;
+    justify-self: center;
+}
+
+.mot a p {
+    color: white;
+    text-decoration: none;
+}
+
+.mot a:hover {
+    text-decoration: underline;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background-color: #2E7D32;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #256428;
+}
+
+.retour {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #555;
+}
+
+.retour a {
+    color: #2E7D32;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.retour a:hover {
+    color: #1B5E20;
+}
+
+.erreur-message {
+    color: red;
+    font-weight: bold;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.copyright {
+    margin-top: 25px;
+    font-size: 12px;
+    color: #888;
+    text-align: center;
+}
+
+/*  Media Screen — Petits écrans (max-width) */
+@media screen and (max-width: 450px) {
+    .login-container {
+        width: 90%;
+        padding: 20px;
+    }
+
+    .logo {
+        width: 200px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    input, button {
+        font-size: 14px;
+        padding: 8px;
+    }
+}
+
+/*  Media Screen — Grands écrans (min-width) */
+
+@media screen and (min-width: 900px) {
+    .login-container {
+        width: 450px;
+        padding: 50px;
+    }
+
+    .logo {
+        width: 330px;
+    }
+
+    h2 {
+        font-size: 28px;
+    }
+
+    input, button {
+        font-size: 17px;
+        padding: 12px;
+    }
+}

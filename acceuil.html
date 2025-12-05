@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Bibliothèque - Accueil</title>
+    <link rel="stylesheet" href="styleacc.css">
+</head>
+<body>
+
+    
+    <header>
+        <div class="header-container">
+
+            
+            <div class="logo-title">
+                <h1>Bibliothèque FSSM</h1>
+            </div>
+
+            
+            <nav class="menu">
+                <ul>
+                    <li><a href="acceuil.html">Accueil</a></li>
+                    <li><a href="formulaire.html">Réservations</a></li>
+                    <li><a href="catalogue.html">Catalogue</a></li>
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+    <section class="recherche">
+        <h2>Rechercher un livre</h2>
+
+        <form id="searchForm">
+            <input type="text" id="titre" placeholder="Rechercher par titre">
+            <input type="text" id="auteur" placeholder="Rechercher par auteur">
+
+            <select id="filiereSelect">
+    <option value="">Rechercher par filière</option>
+    <option value="informatique.html">Informatique</option>
+    <option value="math.html">Mathématiques</option>
+    <option value="physique.html">Physique</option>
+    <option value="bio.html">Biologie</option>
+    <option value="chimi.html">Chimie</option>
+    <option value="geo.html">Geologie</option>
+
+</select>
+
+<button onclick="rechercherFiliere()">Rechercher</button>
+
+            
+        </form>
+    </section>
+    <script src="script.js"></script>
+
+</body>
+</html>

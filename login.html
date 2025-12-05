@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Connexion — Bibliothèque FSSM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="login-container">
+        <img src="logobiblioFSSM.png" alt="Logo FSSM" class="logo">
+        <h2>Connexion</h2>
+
+        <form id="login-form">
+            <input type="email" id="email" placeholder="Adresse e-mail (@uca.ac.ma)" required>
+            <input type="password" id="password" placeholder="Mot de passe" required>
+            <button type="submit">Se connecter</button>
+        </form>
+
+        <!-- Message d'erreur -->
+        <p id="erreur" class="erreur-message"></p>
+
+        <a href="oblier.html" class="mot">
+            <p><b>Mot de passe oublié</b></p>
+        </a>
+
+        <p class="retour">
+            Pas encore inscrit ? <a href="inscription.html">Créer un compte</a>
+        </p>
+
+        <p class="copyright">
+            &copy; 2025 Bibliothèque FSSM
+        </p>
+    </div>
+
+
+    <script>
+document.getElementById('login-form').addEventListener('submit', function (e) {
+    e.preventDefault(); // Empêche l'envoi automatique
+
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value.trim();
+    const erreur = document.getElementById('erreur');
+
+    // Réinitialiser le message d'erreur
+    erreur.textContent = "";
+
+    // Vérifier que tous les champs sont remplis
+    if (email === "" || password === "") {
+        erreur.textContent = "⚠ Veuillez remplir tous les champs.";
+        return;
+    }
+
+    // Vérifier que l'email se termine par @uca.ac.ma
+    if (!email.endsWith("@uca.ac.ma")) {
+        erreur.textContent = "⚠ L'email doit se terminer par @uca.ac.ma";
+        return;
+    }
+
+    // Si tout est correct → redirection
+    window.location.href = 'acceuil.html';
+});
+</script>
+
+</body>
+
+</html>

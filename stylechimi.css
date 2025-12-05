@@ -1,0 +1,152 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+    color: #333;
+}
+
+/* Titre principal */
+h1 {
+    text-align: center;
+    color: #0077a8; 
+    margin-bottom: 20px;
+}
+
+/* Lien retour */
+a {
+    text-decoration: none;
+    color: #0077a8;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+p {
+    font-size: 18px;
+    margin-top: 15px;
+}
+
+/* Liste des livres */
+ul {
+    background: #ffffff;
+    width: 60%;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 10px;
+    list-style: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+ul li {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+ul li:last-child {
+    border-bottom: none;
+}
+
+ul li:hover {
+    background: #e7f7ff; 
+}
+.btn-reserver {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-left: 10px;
+            transition: 0.3s;
+        }
+        .btn-reserver:hover {
+            background-color: #1e8d4d;
+        }
+        li {
+            margin: 10px 0;
+            font-size: 18px;
+        }
+        /*  Petits écrans : téléphones */
+@media screen and (max-width: 600px) {
+    ul {
+        width: 90%;
+        padding: 15px;
+    }
+
+    li {
+        font-size: 16px;
+        padding: 8px;
+    }
+
+    .btn-reserver {
+        font-size: 12px;
+        padding: 5px 10px;
+        margin-left: 5px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    p {
+        font-size: 16px;
+    }
+}
+
+/* Tablettes */
+@media screen and (min-width: 601px) and (max-width: 1024px) {
+    ul {
+        width: 80%;
+        padding: 18px;
+    }
+
+    li {
+        font-size: 17px;
+        padding: 9px;
+    }
+
+    .btn-reserver {
+        font-size: 13px;
+        padding: 6px 11px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    p {
+        font-size: 17px;
+    }
+}
+
+/*  Grands écrans : PC */
+@media screen and (min-width: 1025px) {
+    ul {
+        width: 60%;
+        padding: 20px;
+    }
+
+    li {
+        font-size: 18px;
+        padding: 10px;
+    }
+
+    .btn-reserver {
+        font-size: 14px;
+        padding: 6px 12px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    p {
+        font-size: 18px;
+    }
+}

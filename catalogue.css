@@ -1,0 +1,172 @@
+body {
+    font-family: "Poppins", Arial, sans-serif;
+    background: #f2f4f7;
+    margin: 0;
+    padding: 20px;
+    color: #333;
+}
+a {
+    text-decoration: none;
+    color: #0f7b32;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Titre */
+h1 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 25px;
+    font-weight: 600;
+    color: #222;
+}
+
+#filiereSelect {
+    display: block;
+    margin: 12px auto;
+    width: 55%;
+    padding: 12px 15px;
+    font-size: 16px;
+    border: 1px solid #bbb;
+    border-radius: 12px;
+    outline: none;
+    transition: 0.3s;
+    background: #fff;
+}
+
+#filiereSelect:focus {
+    border-color: #4ae25c;
+    box-shadow: 0 0 8px rgba(142, 226, 74, 0.4);
+}
+
+.catalogue-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    margin-top: 35px;
+    padding: 0 20px;
+}
+
+.book-card {
+    background: #ffffff;
+    padding: 22px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    border-left: 6px solid #4ae26b;
+}
+
+.book-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.18);
+}
+
+/* Titres et infos */
+.book-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #00d170;
+}
+
+.book-author {
+    font-size: 15px;
+    color: #555;
+}
+
+.book-year {
+    margin-top: 8px;
+    font-size: 14px;
+    color: #777;
+}
+
+.book-field {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #444;
+    font-weight: 500;
+}
+
+
+/*  Petits écrans : téléphones */
+@media screen and (max-width: 600px) {
+    h1 {
+        font-size: 24px;
+    }
+
+    #filiereSelect {
+        width: 90%;
+        font-size: 14px;
+        padding: 10px 12px;
+    }
+
+    .book-card {
+        padding: 15px;
+        border-left-width: 4px;
+    }
+
+    .book-title {
+        font-size: 18px;
+    }
+
+    .book-author, .book-year, .book-field {
+        font-size: 13px;
+    }
+}
+
+/* Tablettes */
+@media screen and (min-width: 601px) and (max-width: 1024px) {
+    h1 {
+        font-size: 28px;
+    }
+
+    #filiereSelect {
+        width: 70%;
+        font-size: 15px;
+        padding: 11px 13px;
+    }
+
+    .book-card {
+        padding: 18px;
+        border-left-width: 5px;
+    }
+
+    .book-title {
+        font-size: 19px;
+    }
+
+    .book-author, .book-year, .book-field {
+        font-size: 14px;
+    }
+}
+
+/*  Grands écrans : PC */
+@media screen and (min-width: 1025px) {
+    h1 {
+        font-size: 32px;
+    }
+
+    #filiereSelect {
+        width: 55%;
+        font-size: 16px;
+        padding: 12px 15px;
+    }
+
+    .book-card {
+        padding: 22px;
+        border-left-width: 6px;
+    }
+
+    .book-title {
+        font-size: 20px;
+    }
+
+    .book-author, .book-year, .book-field {
+        font-size: 14px;
+    }
+}

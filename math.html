@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Filière Mathématiques</title>
+    <link rel="stylesheet" href="stylemath.css">
+</head>
+<body>
+    <h1>Filière Mathématiques</h1>
+
+    <a href="acceuil.html">← Retour à l'accueil</a>
+
+    <p>Livres disponibles :</p>
+     <ul id="listeLivres">
+        <!-- Livres générés automatiquement -->
+    </ul>
+
+     <script>
+        // Liste des livres
+        let livresmath = [
+           "Analyse – Tome 1 – Jean-Marie Monier",
+        "Algèbre – Serge Lang",
+        "Probabilités – Meyer"
+        ];
+
+        function afficherLivres() {
+            let ul = document.getElementById("listeLivres");
+            ul.innerHTML = "";
+
+            livresmath.forEach((titre, index) => {
+                let li = document.createElement("li");
+                li.innerHTML = `
+                    ${titre}
+                    <button class="btn-reserver" onclick="reserver('${titre}')">Réserver</button>
+                `;
+                ul.appendChild(li);
+            });
+        }
+
+        // Redirection vers la page de formulaire + envoi du titre du livre
+        function reserver(titre) {
+            window.location.href = "formulaire.html?livre=" + encodeURIComponent(titre);
+        }
+
+        afficherLivres();
+    </script>
+</body>
+</html>
